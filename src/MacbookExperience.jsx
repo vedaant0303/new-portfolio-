@@ -1,21 +1,32 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Tilt from 'react-parallax-tilt';
 import { experience } from './data/portfolio.js';
 
 export default function MacbookExperience() {
   const [activeIdx, setActiveIdx] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
   const item = experience[activeIdx];
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   return (
     <div className="clipboard-scene">
       <Tilt
-        tiltMaxAngleX={6}
-        tiltMaxAngleY={5}
+        tiltEnable={!isMobile}
+        tiltMaxAngleX={isMobile ? 0 : 6}
+        tiltMaxAngleY={isMobile ? 0 : 5}
         perspective={1800}
-        scale={1.02}
+        scale={isMobile ? 1 : 1.02}
         transitionSpeed={2500}
-        gyroscope={true}
-        glareEnable={true}
+        gyroscope={!isMobile}
+        glareEnable={!isMobile}
         glareMaxOpacity={0.06}
         glareColor="#ffffff"
         glarePosition="top"

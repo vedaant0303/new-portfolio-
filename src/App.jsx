@@ -672,6 +672,175 @@ function SkillsSection() {
 
   const chunkedImages = pinnedMemoryImages.map(img => [img]);
 
+  const [isMobileView, setIsMobileView] = useState(false);
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobileView(window.innerWidth <= 768);
+    };
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  if (isMobileView) {
+    return (
+      <section className="skills section-shell" id="skills" style={{ position: 'relative', overflow: 'hidden', paddingBottom: '4rem' }}>
+        <SectionHeader
+          eyebrow="desk drawer / tools"
+          title="Tools"
+          accent="& Colors"
+          copy="Languages, frameworks, and working habits I keep reaching for."
+          align="center"
+        />
+
+        <div className="skills-mobile-flow" style={{ position: 'relative', zIndex: 1, padding: '1rem' }}>
+          {/* Whoami Lined Paper */}
+          <div className="corkboard-note lined-paper interactive-note" style={{ rotate: '-1.5deg', width: '100%', marginBottom: '2rem' }}>
+            <span className="paper-tape tape-top-center washi-tape" style={{ background: '#d68a4a' }} />
+            <div style={{ fontFamily: '"SF Mono", "Fira Code", monospace', fontSize: '0.85rem', color: '#4a3f35', marginTop: '1rem', lineHeight: '1.6' }}>
+              <strong>{'>'} whoami</strong><br/><br/>
+              A beginner software developer who loves learning and exploring tech.
+            </div>
+          </div>
+
+          {/* Stickies */}
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.5rem', marginBottom: '2.5rem' }}>
+            <div className="corkboard-note sticky-yellow interactive-note" style={{ rotate: '1.5deg' }}>
+              <span className="paper-tape tape-top-center washi-tape" style={{ width: '60px', transform: 'translateX(-50%) rotate(-1deg)', background: '#e0d5c1' }} />
+              <p style={{ fontFamily: 'var(--font-display)', fontSize: '1.2rem', color: '#544c35', lineHeight: '1.3' }}>
+                Currently learning AI and building cool things! <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d68a4a" strokeWidth="2" style={{ display: 'inline', verticalAlign: 'middle', animation: 'spin 10s linear infinite' }}><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </p>
+            </div>
+            <div className="corkboard-note sticky-pink interactive-note" style={{ rotate: '-1.5deg' }}>
+              <p style={{ fontFamily: 'var(--font-display)', fontSize: '1.1rem', color: '#663b44', marginBottom: '0.5rem', borderBottom: '1px solid rgba(102, 59, 68, 0.2)', paddingBottom: '5px' }}>Today's Plan:</p>
+              <ul style={{ listStyle: 'none', padding: 0, margin: 0, fontFamily: 'var(--font-display)', fontSize: '1rem', color: '#663b44' }}>
+                <li className="checklist-item"><span className="checkbox" style={{ width: '14px', height: '14px' }}>✓</span> Code</li>
+                <li className="checklist-item"><span className="checkbox" style={{ width: '14px', height: '14px' }}>✓</span> Learn</li>
+                <li className="checklist-item"><span className="checkbox" style={{ width: '14px', height: '14px' }}>✓</span> Improve</li>
+                <li className="checklist-item"><span className="checkbox" style={{ width: '14px', height: '14px' }}>✓</span> Repeat</li>
+              </ul>
+              <div style={{ textAlign: 'right', marginTop: '5px', fontSize: '1rem', color: '#d66a6a', animation: 'heartbeat 2s infinite' }}>♡</div>
+            </div>
+          </div>
+
+          {/* Tools & Frameworks Cards */}
+          <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.8rem', color: '#4a3f35', marginBottom: '1.5rem', borderBottom: '2px dashed rgba(0,0,0,0.1)', paddingBottom: '8px' }}>Tools & Frameworks</h3>
+          
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem', marginBottom: '3rem' }}>
+            {skillCategories.map((cat, i) => (
+              <div className="skill-torn-card" key={cat.number} style={{ rotate: rotations[i % rotations.length], width: '100%' }}>
+                <span className="paper-tape tape-top-center washi-tape" style={{ background: tapeColors[i % tapeColors.length], width: '60px' }} />
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '1rem' }}>
+                  <span style={{ background: tapeColors[i % tapeColors.length], color: '#fff', padding: '2px 6px', borderRadius: '4px', fontSize: '0.8rem', fontWeight: 'bold' }}>{cat.number}</span>
+                  <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1rem', margin: 0, color: '#4a3f35', textTransform: 'uppercase' }}>{cat.title}</h3>
+                </div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                  <ul style={{ listStyle: 'none', padding: 0, margin: 0, flex: 1 }}>
+                    {cat.items.map((item) => (
+                      <li key={item} style={{ position: 'relative', paddingLeft: '14px', marginBottom: '6px', fontSize: '0.9rem', color: '#555', lineHeight: '1.5' }}>
+                        <span style={{ position: 'absolute', left: 0, top: '7px', width: '6px', height: '6px', borderRadius: '50%', background: tapeColors[i % tapeColors.length], opacity: 0.6 }} />{item}
+                      </li>
+                    ))}
+                  </ul>
+                  <div style={{ width: '38px', opacity: 0.5, flexShrink: 0, marginLeft: '10px' }}>{doodleIcons[i]}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Sticky Notes Row 2 */}
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.5rem', marginBottom: '3.5rem' }}>
+            <div className="corkboard-note sticky-pink interactive-note" style={{ rotate: '-1deg' }}>
+              <span className="paper-tape tape-top-center washi-tape" style={{ background: '#ff8b99', width: '50px' }} />
+              <h4 style={{ fontFamily: 'var(--font-display)', margin: 0, fontSize: '1rem', color: '#663b44', borderBottom: '1px dashed rgba(102, 59, 68, 0.3)', paddingBottom: '5px' }}>Current Obsessions</h4>
+              <ul style={{ listStyle: 'none', padding: 0, margin: '10px 0 0 0', fontFamily: 'var(--font-accent)', fontSize: '0.9rem', color: '#663b44', lineHeight: '1.6' }}>
+                <li>✦ 3D Web Dev</li>
+                <li>✦ AI Agents</li>
+                <li>✦ Retro UI</li>
+              </ul>
+            </div>
+            <div className="corkboard-note sticky-yellow interactive-note" style={{ rotate: '1.5deg' }}>
+              <span className="push-pin" style={{ top: '5px', left: '50%', transform: 'translateX(-50%)', background: '#d6ca38' }} />
+              <p style={{ fontFamily: 'var(--font-display)', fontSize: '0.95rem', color: '#544c35', textAlign: 'center', marginTop: '10px' }}>
+                "Make it work,<br/>make it right,<br/>make it fast."
+              </p>
+              <p style={{ textAlign: 'right', fontSize: '0.75rem', fontStyle: 'italic', color: '#888', marginTop: '5px' }}>- Kent Beck</p>
+            </div>
+            <div className="corkboard-note sticky-blue interactive-note" style={{ rotate: '-2deg' }}>
+              <span className="paper-tape tape-top-left washi-tape" style={{ background: '#7aa8ff' }} />
+              <h4 style={{ fontFamily: 'var(--font-display)', margin: 0, fontSize: '0.9rem', color: '#354c5c', textAlign: 'center' }}>Weekly Stats</h4>
+              <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '5px', marginTop: '10px' }}>
+                <span style={{ fontSize: '1.2rem' }}>☕</span> <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.9rem', color: '#354c5c' }}>12 cups</span>
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '5px', marginTop: '5px' }}>
+                <span style={{ fontSize: '1.2rem' }}>💻</span> <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.9rem', color: '#354c5c' }}>40h+</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Pinned Memories */}
+          <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.8rem', color: '#4a3f35', marginBottom: '1.5rem', borderBottom: '2px dashed rgba(0,0,0,0.1)', paddingBottom: '8px' }}>Pinned Memories</h3>
+          
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem', alignItems: 'center', marginBottom: '4rem' }}>
+            {pinnedMemoryImages.map((img, globalIndex) => {
+              const aestheticSlogans = [
+                "✨ Officially certified & always learning.",
+                "🚀 Another milestone achieved!",
+                "💡 Innovating one project at a time.",
+                "🏆 Hard work turning into reality.",
+                "🌟 Proud of this journey.",
+                "🔥 Turning ideas into impact.",
+                "💻 Code, build, deploy, repeat.",
+                "🎯 Pushing boundaries & exploring new tech.",
+                "🏅 Tech fest memories to cherish.",
+                "🥇 Always building, always growing.",
+                "📜 A small step for a big vision.",
+                "🎖️ Passion meets dedication.",
+                "✨ Making it happen."
+              ];
+              const slogan = aestheticSlogans[globalIndex % aestheticSlogans.length];
+              return (
+                <div className="cert-polaroid" key={img} style={{ rotate: rotations[globalIndex % rotations.length], width: '90%', maxWidth: '400px', background: '#fff', padding: '12px 12px 48px 12px', boxShadow: '0 8px 20px rgba(0,0,0,0.1)', position: 'relative', border: '1px solid rgba(0,0,0,0.08)' }}>
+                  <span className="push-pin" style={{ top: '8px', left: '50%', transform: 'translateX(-50%)', background: pinColors[globalIndex % pinColors.length] }} />
+                  <div style={{ width: '100%', background: '#fafafa', border: '1px solid #eee', position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+                    <img src={`/pinned_memories/${encodeURIComponent(img)}`} alt="Memory" style={{ width: '100%', height: 'auto', display: 'block' }} />
+                  </div>
+                  <p style={{ fontFamily: 'var(--font-handwriting)', textAlign: 'center', color: '#544c35', fontSize: '0.95rem', position: 'absolute', bottom: '12px', width: '100%', left: 0, margin: 0, transform: 'rotate(-0.5deg)', opacity: 0.9 }}>
+                    {slogan}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Always Remember Note */}
+          <div className="corkboard-note lined-paper" style={{ rotate: '1deg', width: '100%' }}>
+            <span className="paper-tape tape-top-center" style={{ background: '#ffb74d' }} />
+            <h4 style={{ fontFamily: 'var(--font-display)', margin: 0, fontSize: '1.1rem', color: '#4a3f35', borderBottom: '1px solid rgba(0,0,0,0.1)', paddingBottom: '4px' }}>Always Remember</h4>
+            <ul style={{ listStyle: 'none', padding: 0, margin: '10px 0 0 0', fontFamily: 'var(--font-accent)', fontSize: '0.9rem', color: '#555', lineHeight: '1.8' }}>
+              <li><span style={{ color: '#e05252' }}>♥</span> Be curious</li>
+              <li><span style={{ color: '#e05252' }}>♥</span> Keep learning</li>
+              <li><span style={{ color: '#e05252' }}>♥</span> Stay consistent</li>
+              <li><span style={{ color: '#e05252' }}>♥</span> Enjoy the process</li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Footer Doodles */}
+        <div style={{ marginTop: '3rem', width: '100%', display: 'flex', justifyContent: 'center', gap: '2rem', flexWrap: 'wrap', fontFamily: 'var(--font-display)', color: '#4a3f35', borderTop: '2px dashed rgba(0,0,0,0.1)', paddingTop: '2rem', fontSize: '0.95rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+            <span>Fueled by Coffee & Curiosity</span>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+            <span>Lo-fi beats & vibes</span>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="skills section-shell" id="skills" style={{ position: 'relative', overflow: 'hidden', paddingBottom: '4rem' }}>
       <SectionHeader
